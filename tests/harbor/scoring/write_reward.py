@@ -23,7 +23,7 @@ Usage, from a suite's test.sh:
     python3 /tests/write_reward.py /logs/verifier/junit.xml /logs/verifier/reward.json
 
 The canonical copy lives in tests/harbor/scoring/; the Makefile copies it into
-each suite's tests/ directory before a run, so the verifier image finds it at
+each suite's rendered tests/ directory before a run, so the verifier finds it at
 /tests/write_reward.py. test.sh still writes reward.txt first, so a run whose
 JUnit XML is missing or unreadable falls back to the old pass/fail reward.
 """

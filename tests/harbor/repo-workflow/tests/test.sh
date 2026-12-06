@@ -15,7 +15,12 @@ fi
 # write_reward.py is copied in by the Makefile; without it, or if it fails,
 # reward.txt above still holds the pass/fail reward.
 if [ -f /tests/write_reward.py ]; then
-  uv run --no-project --quiet python /tests/write_reward.py \
+  python3 /tests/write_reward.py \
     /logs/verifier/junit.xml /logs/verifier/reward.json \
     || rm -f /logs/verifier/reward.json
 fi
+
+# The run's metrics record goes beside the reward, and is written only once
+# the reward is settled. It reads the agent's logs, the session log and the
+# results above, and never fails the run.
+python3 /tests/metrics.py || true
