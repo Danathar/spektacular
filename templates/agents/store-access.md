@@ -1,17 +1,19 @@
-## Spektacular's Files Are Reached Through Spektacular
+# Spektacular's Files Are Reached Through Spektacular
 
-> Managed by `{{command}} init` — edit `templates/agents/store-access.md`
-> in the Spektacular source, not this section in place. Hand edits will not
-> survive the next init.
+> Managed by `{{command}} init` and refreshed by `{{command}} migrate` — edit
+> `templates/agents/store-access.md` in the Spektacular source, not this file in
+> place. Hand edits will not survive the next init. Agents read this file
+> when its rule's short section in `AGENTS.md` sends them here, and never edit it.
 
 Every file Spektacular manages is reached through its CLI, never with your own
 file tools. This covers specs, plans, their context and research documents,
-test plans, changelog records, knowledge entries, design documents and epics.
+test plans, plan images, changelog records, knowledge entries, design documents
+and epics.
 
 Never use the `Write` or `Edit` tool on a file under a store directory, and
 never build a store path by hand. Use `{{command}} spec file`,
-`{{command}} plan file`, `{{command}} changelog file`, `{{command}} knowledge`,
-`{{command}} design` and `{{command}} epic` instead. A write supplies its body with
+`{{command}} plan file`, `{{command}} plan image`, `{{command}} changelog file`,
+`{{command}} knowledge`, `{{command}} design` and `{{command}} epic` instead. A write supplies its body with
 `--from <path>`, never on stdin and never as prose on the command line.
 
 Removal is a CLI verb too. Deleting a managed file with `rm`, or with any
@@ -19,8 +21,8 @@ equivalent of your own, is never correct — not for a knowledge entry, not for
 a design document, and not for anything else a store holds. Use
 `{{command}} knowledge delete`, `{{command}} design delete` and
 `{{command}} epic delete`, alongside the
-`delete` each of `{{command}} spec file`, `{{command}} plan file` and
-`{{command}} changelog file` already offers. Going around the tool is how a
+`delete` each of `{{command}} spec file`, `{{command}} plan file`,
+`{{command}} plan image` and `{{command}} changelog file` already offers. Going around the tool is how a
 spec is left pointing at a design that is not there, and it stops working
 entirely the moment a store is backed by something other than a local
 directory. If a removal is refused, the refusal names what to do instead:
@@ -47,6 +49,12 @@ are scratch and hand-off surfaces rather than stores:
   it succeeds.
 - `.spektacular/work/<name>/` — a workflow's per-section working files.
 - `.spektacular/working-context.md` — the notes a resumed session reads back.
+
+The guidance files under `.spektacular/guidance/`, this one included, are not a
+store either. Read them with your own file tools whenever a rule's short section
+in `AGENTS.md` points you there. Never edit, move or delete them: `{{command}} init`
+writes them and `{{command}} migrate` rewrites them, so a change made by hand is
+lost.
 
 This rule binds everywhere: inside the spec, plan and implement workflows, and
 equally in ad-hoc questions, unrelated skills and general exploration. It also
