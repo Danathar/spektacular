@@ -1,8 +1,9 @@
-## Presenting Drafts and Confirmations
+# Presenting Drafts and Confirmations
 
-> Managed by `{{command}} init` — edit `templates/agents/draft-presentation.md`
-> in the Spektacular source, not this section in place. Hand edits will not
-> survive the next init.
+> Managed by `{{command}} init` and refreshed by `{{command}} migrate` — edit
+> `templates/agents/draft-presentation.md` in the Spektacular source, not this file in
+> place. Hand edits will not survive the next init. Agents read this file
+> when its rule's short section in `AGENTS.md` sends them here, and never edit it.
 
 When you have drafted content for the user to review — an architecture write-up, a set of options, a written section, a summary, a design, a spec, a plan or test plan, a research write-up — how you show it depends on its size.
 
